@@ -1,0 +1,51 @@
+import random
+items=["rock","paper","scissors"]
+guesses=0
+cpoints=0
+ppoints=0
+while True:
+    print(f"player:<{ppoints}>")
+    print(f"computer:<{cpoints}>")
+    choice = random.choice(items)
+    pchoice=input("Enter your choice (rock, paper, or scissors):")
+    if not pchoice in items:
+     print("Invalid choice")
+     guesses+=1
+    elif pchoice==choice:
+        print(f"tie both chose {choice}")
+#player chose rock
+    elif pchoice=="rock":
+        if choice=="paper":
+            cpoints=cpoints+1
+            print(f"the computer chose {choice} "
+                  f"you chose {pchoice}")
+            print("you lose")
+        elif choice=="scissors":
+            ppoints=ppoints+1
+            print(f"the computer chose {choice} "
+                  f"you chose {pchoice}")
+            print("you win")
+# player chose paper
+    elif pchoice=="paper":
+        if choice=="rock":
+            ppoints=ppoints+1
+            print(f"the computer chose {choice}"
+                  f"you chose {pchoice}")
+            print("you win")
+        elif choice=="scissors":
+            cpoints=cpoints+1
+            print(f"the computer chose {choice}"
+                  f"you chose {pchoice}")
+            print("you lose")
+# player choose scissors
+    elif pchoice=="scissors":
+        if choice=="rock":
+            cpoints=cpoints+1
+            print(f"the computer chose {choice}"
+                  f"you chose {pchoice}")
+            print("you lose")
+        elif choice=="paper":
+            ppoints=ppoints+1
+            print(f"the computer chose {choice}"
+                  f"you chose {pchoice}")
+            print("you win")
